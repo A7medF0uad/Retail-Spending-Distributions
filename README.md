@@ -105,4 +105,4 @@ $$\bar{x} \pm t_{0.025,\, 1440} \left(\frac{s}{\sqrt{n}}\right) = 126.4160 \pm 1
 
 ## References & Tools Acknowledgement
 1. **Dataset:** *Retail Store Sales* dataset via Kaggle ([Dataset Link](https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning)).
-2. **Software & AI Tools:** Data cleaning, statistical calculations, parameter estimation, and visualizations were implemented in **Python 3** (`pandas`, `numpy`, `scipy.stats`, `matplotlib`, `seaborn`). AI assistance was used for formatting and drafting support.
+2. **Software:** Data cleaning, statistical calculations, parameter estimation, and visualizations were implemented in **Python 3** (`pandas`, `numpy`, `scipy.stats`, `matplotlib`, `seaborn`).

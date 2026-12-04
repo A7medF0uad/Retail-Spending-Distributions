@@ -1,5 +1,3 @@
-<div align="center">
-
 # Empirical Analysis and Probability Modeling of Retail Spending Distributions
 ---
 

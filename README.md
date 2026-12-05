@@ -104,15 +104,18 @@ To estimate the true unknown population mean transaction spending $\mu_X$ for al
 
 **Methodological Justification:**
 1. **Use of the Student's $t$-Distribution:** Because the true population standard deviation $\sigma_X$ is unknown and is estimated from the sample via $s = \$91.1662$, the standardized sample mean follows a Student's $t$-distribution with $df = n - 1 = 1440$ degrees of freedom:
-   $$T = \frac{\bar{X} - \mu_X}{s / \sqrt{n}} \sim t_{n-1}$$
+
+$$T = \frac{\bar{X} - \mu_X}{s / \sqrt{n}} \sim t_{n-1}$$
+
 2. **Validity under Skewness (Central Limit Theorem):** Although the underlying transaction spending distribution is right-skewed ($\gamma_1 = 0.8576$), the large sample size ($n = 1441 \ge 30$) ensures via the **Central Limit Theorem (CLT)** that the sampling distribution of $\bar{X}$ is approximately normal, making the $t$-interval valid and robust.
-3. **Choice of Significance Level ($\alpha = 0.05$):** Selecting $\alpha = 0.05$ provides the standard $1 - \alpha = 95\%$ confidence level, balancing estimation precision with reliability by allocating $\alpha/2 = 0.025$ probability to each tail of the distribution.
+
+#. **Choice of Significance Level ($\alpha = 0.05$):** Selecting $\alpha = 0.05$ provides the standard $1 - \alpha = 95\%$ confidence level, balancing estimation precision with reliability by allocating $\alpha/2 = 0.025$ probability to each tail of the distribution.
 
 <div align="center">
   <img src="figures/t_distribution_ci.png" alt="Student's t-distribution for 95% CI" width="85%">
 </div>
 
->Figure 3: Student's t-distribution (df = 1440) illustrating the 95% >confidence interval [\$121.71, \$131.13] around $\bar{x} = \$126.4160$ >with $\alpha/2 = 0.025$ in each tail.
+Figure 3: Student's t-distribution (df = 1440) illustrating the 95\% >confidence interval $[\$121.71, \$131.13]$ around $\bar{x}$ = \$126.4160$ >with $\alpha/2 = 0.025\$ in each tail.
 
 
 ### 5.2 Computation & Margin of Error

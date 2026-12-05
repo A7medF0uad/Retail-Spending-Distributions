@@ -1,65 +1,4 @@
-<div align="center">
-
 # Empirical Analysis and Probability Modeling of Retail Spending Distributions
----
-
-<table style="border: none; border-collapse: collapse; text-align: center; margin-top: 10px;">
-  <tr style="border: none;">
-    <td style="border: none; padding: 8px 18px;">
-      <b>Ahmed Fouad Hassan<sup>*</sup></b><br>
-      FCDS, Dept. of Computing & Data Sciences<br>
-      <code>ID: 2401258235</code>
-    </td>
-    <td style="border: none; padding: 8px 18px;">
-      <b>Osman Abass Ata<sup>*</sup></b><br>
-      FCDS, Dept. of Computing & Data Sciences<br>
-      <code>ID: 2401251029</code>
-    </td>
-    <td style="border: none; padding: 8px 18px;">
-      <b>Yaseen Mohamed Taha<sup>*</sup></b><br>
-      FCDS, Dept. of Computing & Data Sciences<br>
-      <code>ID: 2401254411</code>
-    </td>
-    <td style="border: none; padding: 8px 18px;">
-      <b>Ayham Talal Alhag<sup>*</sup></b><br>
-      FCDS, Dept. of Computing & Data Sciences<br>
-      <code>ID: 2401255821</code>
-    </td>
-  </tr>
-</table>
-
-<table style="border: none; border-collapse: collapse; text-align: center; margin-top: 10px;">
-  <tr style="border: none;">
-    <td style="border: none; padding: 8px 18px;">
-      <b>Abdalla Gaily Hashim<sup>*</sup></b><br>
-      FCDS, Dept. of Computing & Data Sciences<br>
-      <code>ID: 2401258659</code>
-    </td>
-    <td style="border: none; padding: 8px 18px;">
-      <b>Alftih Ameer Ahmed<sup>*</sup></b><br>
-      FCDS, Dept. of Computing & Data Sciences<br>
-      <code>ID: 2401258698</code>
-    </td>
-    <td style="border: none; padding: 8px 18px;">
-      <b>Moayad Nasser Alden Omer<sup>*</sup></b><br>
-      FCDS, Dept. of Computing & Data Sciences<br>
-      <code>ID: 23012283</code>
-    </td>
-        <td style="border: none; padding: 8px 18px;">
-      <b>Waleed Hamdan Widatall<sup>*</sup></b><br>
-      FCDS, Dept. of Computing & Data Sciences<br>
-      <code>ID: 2401252411</code>
-    </td>
-  </tr>
-</table>
-
-<p style="font-size: 0.9em; color: #555;">
-  <sup>*</sup>Equal contribution. Course: Probability and Statistics II — Section [Shomoa Elkotb Mosaad], Period [16:30-18:30].
-</p>
-
-</div>
-
----
 
 > **Abstract**  
 > Understanding the stochastic behavior of retail spending is fundamental to market segmentation, revenue management, and anomaly detection. In this study, we investigate the empirical distribution of transaction spending (`Total Spent`) within the **Patisserie** market using a publicly available retail dataset of $12,575$ records. After removing missing spending entries ($11,971$ clean records remaining) and filtering for the **Patisserie** category, we model the resulting $n = 1441$ observations as a continuous random variable $X > 0$ and estimate the parameters of candidate right-skewed probability distributions—specifically the **Lognormal** and **Gamma** distributions—via Method of Moments (MOM) and Maximum Likelihood Estimation (MLE). Graphical and goodness-of-fit evaluation indicates that **Gamma** captures the right-skewed behavior of transaction spending. Finally, we construct a 95% confidence interval for the true population mean spending, establishing that the expected transaction value lies within **$[\$121.71, \$131.13]$**.
@@ -151,7 +90,7 @@ We estimated the Lognormal parameters using both **Maximum Likelihood Estimation
 
 <div align="center">
   <img src="figures/goodness_of_fit.png" alt="Fitted PDF vs Empirical Histogram" width="80%">
-  <p><b>Figure 2:</b> Empirical density histogram of Patisserie spending overlaid with fitted theoretical PDFs.
+  <p><b>Figure 2:</b> Empirical density histogram of Patisserie spending overlaid with fitted theoretical PDFs.</p>
 </div>
 
 ---
@@ -194,4 +133,4 @@ We are **95% confident** that the true average spending per transaction across t
 
 ## References & Tools Acknowledgement
 1. **Dataset:** *Retail Store Sales* dataset via Kaggle ([Dataset Link](https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning)).
-2. **Software & AI Tools:** Data cleaning, statistical calculations, parameter estimation, and visualizations were implemented in **Python 3** (`pandas`, `numpy`, `scipy.stats`, `matplotlib`, `seaborn`). AI assistance was used for Markedown formatting and drafting support.
+2. **Software & AI Tools:** Data cleaning, statistical calculations, parameter estimation, and visualizations were implemented in **Python 3** (`pandas`, `numpy`, `scipy.stats`, `matplotlib`, `seaborn`).

@@ -1,7 +1,7 @@
 # Empirical Analysis and Probability Modeling of Retail Spending Distributions
 
 > **Abstract**  
-> Understanding the stochastic behavior of retail spending is fundamental to market segmentation, revenue management, and anomaly detection. In this study, we investigate the empirical distribution of transaction spending (`Total Spent`) within the **Patisserie** market using a publicly available retail dataset of $12,575$ records. After removing missing spending entries ($11,971$ clean records remaining) and filtering for the **Patisserie** category, we model the resulting $n = 1441$ observations as a continuous random variable $X > 0$ and estimate the parameters of candidate right-skewed probability distributions—specifically the **Lognormal** and **Gamma** distributions—via Method of Moments (MOM) and Maximum Likelihood Estimation (MLE). Graphical and goodness-of-fit evaluation indicates that **Gamma** captures the right-skewed behavior of transaction spending. Finally, we construct a 95% confidence interval for the true population mean spending, establishing that the expected transaction value lies within **$[\$121.71, \$131.13]$**.
+> Understanding the stochastic behavior of retail spending is fundamental to market segmentation, revenue management, and anomaly detection. In this study, we investigate the empirical distribution of transaction spending (`Total Spent`) within the **Patisserie** market using a publicly available retail dataset of $12,575$ records. After removing missing spending entries ($11,971$ clean records remaining) and filtering for the **Patisserie** category, we model the resulting $n = 1441$ observations as a continuous random variable $X > 0$ and estimate the parameters of candidate right-skewed probability distributions—specifically the **Lognormal** and **Gamma** distributions—via Method of Moments (MOM) and Maximum Likelihood Estimation (MLE). Graphical and goodness-of-fit evaluation indicates that **Gamma** captures the right-skewed behavior of transaction spending. Finally, we construct a 95% confidence interval for the true population mean spending, establishing that the expected transaction value lies within **[\$121.71, \$131.13]**.
 
 ---
 
@@ -60,7 +60,7 @@ As shown in **Figure 1**, the sample mean ($\bar{x} = \$126.4160$) exceeds the m
 ### 4.1 Model Selection Justification
 Because transaction spending is strictly positive ($X > 0$) and right-skewed, we model $X$ using the **Lognormal distribution**, $X \sim \text{Lognormal}(\mu, \sigma^2)$, with probability density function:
 
-$$f(x; \mu, \sigma) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\left( -\frac{(\ln x - \mu)^2}{2\sigma^2} \right), \quad x > 0$$
+$$f(x; \mu, \sigma) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\left( -\frac{(\ln x - \mu)^2}{2\sigma^2} \right), \quad \text{for } x > 0$$
 
 We also fit a **Gamma distribution**, $X \sim \text{Gamma}
 (\alpha, \beta)$, for comparison.
@@ -71,10 +71,12 @@ $$f(x; k, \theta) = \frac{1}{\Gamma(k)\theta^k} x^{k - 1} e^{-x / \theta}, \quad
 We estimated the Lognormal parameters using both **Maximum Likelihood Estimation (MLE)** and the **Method of Moments (MOM)**:
 
 1. **Maximum Likelihood Estimation (MLE):**
-   $$\hat{\mu}_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \ln(x_i) = 4.5226, \qquad \hat{\sigma}^2_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} (\ln(x_i) - \hat{\mu}_{\text{MLE}})^2 = 0.5918$$
+
+$$\hat{\mu}_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \ln(x_i) = 4.5226, \qquad \hat{\sigma}^2_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} (\ln(x_i) - \hat{\mu}_{\text{MLE}})^2 = 0.5918$$
 
 2. **Method of Moments (MOM):** Equating sample moments to theoretical Lognormal moments $E[X] = e^{\mu + \sigma^2/2}$ and $\text{Var}(X) = (e^{\sigma^2}-1)e^{2\mu+\sigma^2}$:
-   $$\hat{\sigma}^2_{\text{MOM}} = \ln\left(1 + \frac{s^2}{\bar{x}^2}\right) = 0.4185, \qquad \hat{\mu}_{\text{MOM}} = \ln(\bar{x}) - \frac{\hat{\sigma}^2_{\text{MOM}}}{2} = 4.6303$$
+
+$$\hat{\sigma}^2_{\text{MOM}} = \ln\left(1 + \frac{s^2}{\bar{x}^2}\right) = 0.4185, \qquad \hat{\mu}_{\text{MOM}} = \ln(\bar{x}) - \frac{\hat{\sigma}^2_{\text{MOM}}}{2} = 4.6303$$
 
 <div align="center">
 

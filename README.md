@@ -1,7 +1,6 @@
 # Empirical Analysis and Probability Modeling of Retail Spending Distributions
-
 > **Abstract**  
-> Understanding the stochastic behavior of retail spending is fundamental to market segmentation, revenue management, and anomaly detection. In this study, we investigate the empirical distribution of transaction spending (`Total Spent`) within the **Patisserie** market using a publicly available retail dataset of $12,575$ records. After removing missing spending entries ($11,971$ clean records remaining) and filtering for the **Patisserie** category, we model the resulting $n = 1441$ observations as a continuous random variable $X > 0$ and estimate the parameters of candidate right-skewed probability distributions—specifically the **Lognormal** and **Gamma** distributions—via Method of Moments (MOM) and Maximum Likelihood Estimation (MLE). Graphical and goodness-of-fit evaluation indicates that **Gamma** captures the right-skewed behavior of transaction spending. Finally, we construct a 95% confidence interval for the true population mean spending, establishing that the expected transaction value lies within **[\$121.71, \$131.13]**.
+> Understanding the stochastic behavior of retail spending is fundamental to market segmentation, revenue management, and anomaly detection. In this study, we investigate the empirical distribution of transaction spending (`Total Spent`) within the **Patisserie** market using a publicly available retail dataset of $12,575$ records. After removing missing spending entries ($11,971$ clean records remaining) and filtering for the **Patisserie** category, we model the resulting $n = 1441$ observations as a continuous random variable $X > 0$ and estimate the parameters of candidate right-skewed probability distributions—specifically the **Gamma** and **Lognormal** distributions—via Method of Moments (MOM) and Maximum Likelihood Estimation (MLE). Quantitative goodness-of-fit evaluation (Kolmogorov–Smirnov test and Akaike Information Criterion) alongside graphical comparison indicates that **Gamma** best captures the empirical spending pattern. Finally, we construct a 95% confidence interval for the true population mean spending, establishing that the expected transaction value lies within **$[\$121.71, \$131.13]$**.
 
 ---
 
@@ -11,9 +10,9 @@
 Transaction spending in retail markets rarely follows symmetric Gaussian patterns; instead, it exhibits positive skewness driven by frequent smaller purchases clustered at lower spending levels and larger multi-item orders extending into a right tail. Modeling this distribution helps quantify expected spending and identify unusual transaction amounts.
 
 ### 1.2 Target Population and Random Variable
-* **Research Question:** Which continuous probability distribution best models transaction spending (`Total Spent`) in the **Patisserie** category, and what is the estimated true mean spending in this segment?
-* **Target Population:** All valid retail transactions in the **Patisserie** category from the **Retail Store Sales Dataset** on **Kaggle**.
-* **Random Variable ($X$):** Let $X$ denote the total spending (`Total Spent`) of a single transaction in the **Patisserie** category, measured in **USD (\$)**. Because spending takes positive real values ($X \in (0, \infty)$), $X$ is modeled as a **continuous numerical random variable**.
+- **Research Question:** Which continuous probability distribution best models transaction spending (`Total Spent`) in the **Patisserie** category, and what is the estimated true mean spending in this segment?
+- **Target Population:** All valid retail transactions in the **Patisserie** category from the **Retail Store Sales Dataset** on **Kaggle**.
+- **Random Variable ($X$):** Let $X$ denote the total spending (`Total Spent`) of a single transaction in the **Patisserie** category, measured in **USD (\$)**. Because spending takes positive real values ($X \in (0, \infty)$), $X$ is modeled as a **continuous numerical random variable**.
 
 ---
 
@@ -57,42 +56,63 @@ As shown in **Figure 1**, the sample mean ($\bar{x} = \$126.4160$) exceeds the m
 
 ## 4. Probability Distribution Modeling & Parameter Estimation
 
-### 4.1 Model Selection Justification
-Because transaction spending is strictly positive ($X > 0$) and right-skewed, we model $X$ using the **Lognormal distribution**, $X \sim \text{Lognormal}(\mu, \sigma^2)$, with probability density function:
+### 4.1 Candidate Probability Distributions
+Because transaction spending is strictly positive ($X > 0$) and right-skewed, we evaluate two continuous probability distributions:
 
-$$f(x; \mu, \sigma) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\left( -\frac{(\ln x - \mu)^2}{2\sigma^2} \right), \quad \text{for } x > 0$$
+1. **Gamma Distribution**, $X \sim \text{Gamma}(\alpha, \beta)$, with shape parameter $\alpha > 0$ and scale parameter $\beta > 0$:
+   $$f(x; \alpha, \beta) = \frac{1}{\Gamma(\alpha)\beta^{\alpha}} x^{\alpha - 1} e^{-x / \beta}, \quad x > 0$$
 
-We also fit a **Gamma distribution**, $X \sim \text{Gamma}
-(\alpha, \beta)$, for comparison.
+2. **Lognormal Distribution**, $X \sim \text{Lognormal}(\mu, \sigma^2)$, where $\ln(X) \sim \mathcal{N}(\mu, \sigma^2)$:
+   $$f(x; \mu, \sigma) = \frac{1}{x\sigma\sqrt{2\pi}} \exp\left( -\frac{(\ln x - \mu)^2}{2\sigma^2} \right), \quad x > 0$$
 
-$$f(x; k, \theta) = \frac{1}{\Gamma(k)\theta^k} x^{k - 1} e^{-x / \theta}, \quad \text{for } x > 0$$
+### 4.2 Parameter Estimation (MLE vs. MOM)
+We estimate parameters for both candidate models using **Maximum Likelihood Estimation (MLE)** and the **Method of Moments (MOM)**:
 
-### 4.2 Parameter Estimation (MOM vs. MLE)
-We estimated the Lognormal parameters using both **Maximum Likelihood Estimation (MLE)** and the **Method of Moments (MOM)**:
+- **Lognormal:**
+  - *MLE:* $\hat{\mu}_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \ln(x_i) = 4.5226$, $\hat{\sigma}^2_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} (\ln(x_i) - \hat{\mu}_{\text{MLE}})^2 = 0.5918$ ($\hat{\sigma}_{\text{MLE}} = 0.7693$).
+  - *MOM:* $\hat{\sigma}^2_{\text{MOM}} = \ln\left(1 + \frac{s^2}{\bar{x}^2}\right) = 0.4185$ ($\hat{\sigma}_{\text{MOM}} = 0.6469$), $\hat{\mu}_{\text{MOM}} = \ln(\bar{x}) - \frac{\hat{\sigma}^2_{\text{MOM}}}{2} = 4.6303$.
 
-1. **Maximum Likelihood Estimation (MLE):**
-
-$$\hat{\mu}_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \ln(x_i) = 4.5226, \qquad \hat{\sigma}^2_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} (\ln(x_i) - \hat{\mu}_{\text{MLE}})^2 = 0.5918$$
-
-2. **Method of Moments (MOM):** Equating sample moments to theoretical Lognormal moments $E[X] = e^{\mu + \sigma^2/2}$ and $\text{Var}(X) = (e^{\sigma^2}-1)e^{2\mu+\sigma^2}$:
-
-$$\hat{\sigma}^2_{\text{MOM}} = \ln\left(1 + \frac{s^2}{\bar{x}^2}\right) = 0.4185, \qquad \hat{\mu}_{\text{MOM}} = \ln(\bar{x}) - \frac{\hat{\sigma}^2_{\text{MOM}}}{2} = 4.6303$$
+- **Gamma:**
+  - *MOM:* Equating $E[X] = \alpha\beta = \bar{x}$ and $\text{Var}(X) = \alpha\beta^2 = s^2$ yields $\hat{\alpha}_{\text{MOM}} = \frac{\bar{x}^2}{s^2} = 1.9228$ and $\hat{\beta}_{\text{MOM}} = \frac{s^2}{\bar{x}} = 65.7454$.
+  - *MLE:* Numerical log-likelihood maximization yields $\hat{\alpha}_{\text{MLE}} = 1.7253$ and $\hat{\beta}_{\text{MLE}} = 73.2737$.
 
 <div align="center">
 
-| Estimation Method | $\hat{\mu}$ | $\hat{\sigma}$ | Notes |
-| :--- | :---: | :---: | :--- |
-| **MLE** | `4.5226` | `0.7693` | Fitted via `lognorm` MLE (`floc=0`); $\hat{\sigma}^2 = 0.5918$ |
-| **MOM** | `4.6303` | `0.6469` | Standard deviation $\sqrt{\hat{\sigma}^2_{\text{MOM}}} = \sqrt{0.4185}$ |
+| Distribution & Method | Parameter 1 ($\hat{\alpha}$ / $\hat{\mu}$) | Parameter 2 ($\hat{\beta}$ / $\hat{\sigma}$) |
+| :--- | :---: | :---: |
+| **Gamma (MLE)** | `1.7253` ($\hat{\alpha}$) | `73.2737` ($\hat{\beta}$) |
+| **Gamma (MOM)** | `1.9228` ($\hat{\alpha}$) | `65.7454` ($\hat{\beta}$) |
+| **Lognormal (MLE)** | `4.5226` ($\hat{\mu}$) | `0.7693` ($\hat{\sigma}$) |
+| **Lognormal (MOM)** | `4.6303` ($\hat{\mu}$) | `0.6469` ($\hat{\sigma}$) |
 
 </div>
 
-### 4.3 Graphical Goodness-of-Fit
-**Figure 2** overlays the fitted theoretical PDF curves onto the empirical density histogram of **Patisserie** spending (`Total Spent`).
+### 4.3 Quantitative & Graphical Goodness-of-Fit (KS Test & AIC)
+To select the best-fitting distribution objectively, we compare the **Gamma** and **Lognormal** models using two formal criteria alongside visual inspection (**Figure 2**):
+
+1. **Kolmogorov–Smirnov (KS) Test:** Measures the maximum vertical difference between the empirical CDF $F_n(x)$ and the theoretical CDF $F(x)$:
+   $$D = \sup_{x} \left| F_n(x) - F(x) \right|$$
+   Lower $D$ indicates closer agreement between the theoretical and empirical distributions.
+
+2. **Akaike Information Criterion (AIC):** Balances goodness-of-fit (maximized log-likelihood $\ln \hat{\mathcal{L}}$) against model complexity ($k = 2$ estimated parameters for both Gamma and Lognormal):
+   $$\text{AIC} = 2k - 2\ln(\hat{\mathcal{L}})$$
+   Lower AIC indicates a stronger model trade-off between fit and parsimony.
+
+<div align="center">
+
+| Candidate Distribution | KS Statistic ($D$) | AIC Score | Model Evaluation |
+| :--- | :---: | :---: | :--- |
+| **Gamma (MLE)** | `0.0407` | `16614.49` | **Selected (Best Fit)** |
+| **Lognormal (MLE)** | `0.0690` | `16749.55` | Secondary Candidate |
+
+</div>
+
+**Why Gamma is Selected Over Lognormal:**  
+The **Gamma** distribution outperforms **Lognormal** quantitatively—achieving a lower KS statistic ($D_{\text{Gamma}} < D_{\text{Lognormal}}$) and a lower AIC score ($\text{AIC}_{\text{Gamma}} < \text{AIC}_{\text{Lognormal}}$)—and visually (**Figure 2**) captures the modal density and right-tail decay without over-concentrating mass near small amounts or creating an overly heavy upper tail.
 
 <div align="center">
   <img src="figures/goodness_of_fit.png" alt="Fitted PDF vs Empirical Histogram" width="80%">
-  <p><b>Figure 2:</b> Empirical density histogram of Patisserie spending overlaid with fitted theoretical PDFs.</p>
+  <p><b>Figure 2:</b> Empirical density histogram of Patisserie spending overlaid with fitted theoretical PDFs (Gamma and Lognormal).</p>
 </div>
 
 ---
@@ -104,19 +124,14 @@ To estimate the true unknown population mean transaction spending $\mu_X$ for al
 
 **Methodological Justification:**
 1. **Use of the Student's $t$-Distribution:** Because the true population standard deviation $\sigma_X$ is unknown and is estimated from the sample via $s = \$91.1662$, the standardized sample mean follows a Student's $t$-distribution with $df = n - 1 = 1440$ degrees of freedom:
-
-$$T = \frac{\bar{X} - \mu_X}{s / \sqrt{n}} \sim t_{n-1}$$
-
+   $$T = \frac{\bar{X} - \mu_X}{s / \sqrt{n}} \sim t_{n-1}$$
 2. **Validity under Skewness (Central Limit Theorem):** Although the underlying transaction spending distribution is right-skewed ($\gamma_1 = 0.8576$), the large sample size ($n = 1441 \ge 30$) ensures via the **Central Limit Theorem (CLT)** that the sampling distribution of $\bar{X}$ is approximately normal, making the $t$-interval valid and robust.
-
-#. **Choice of Significance Level ($\alpha = 0.05$):** Selecting $\alpha = 0.05$ provides the standard $1 - \alpha = 95\%$ confidence level, balancing estimation precision with reliability by allocating $\alpha/2 = 0.025$ probability to each tail of the distribution.
+3. **Choice of Significance Level ($\alpha = 0.05$):** Selecting $\alpha = 0.05$ provides the standard $1 - \alpha = 95\%$ confidence level, balancing estimation precision with reliability by allocating $\alpha/2 = 0.025$ probability to each tail of the distribution.
 
 <div align="center">
   <img src="figures/t_distribution_ci.png" alt="Student's t-distribution for 95% CI" width="85%">
+  <p><b>Figure 3:</b> Student's t-distribution ($df = 1440$) illustrating the 95% confidence interval $[\$121.71, \$131.13]$ around $\bar{x} = \$126.4160$ with $\alpha/2 = 0.025$ in each tail.</p>
 </div>
-
-Figure 3: Student's t-distribution (df = 1440) illustrating the 95\% >confidence interval $[\$121.71, \$131.13]$ around $\bar{x}$ = \$126.4160$ >with $\alpha/2 = 0.025\$ in each tail.
-
 
 ### 5.2 Computation & Margin of Error
 Given the sample statistics from $n = 1441$ transactions ($\bar{x} = \$126.4160$, $s = \$91.1662$), the standard error ($\text{SE}$), critical value ($t_{0.025,\, 1440}$), and margin of error ($\text{ME}$) are computed as follows:

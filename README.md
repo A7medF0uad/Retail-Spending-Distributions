@@ -2,24 +2,6 @@
 
 # Empirical Analysis and Probability Modeling of Retail Spending Distributions
 
-</div>
-
----
-
-| **Ahmed Fouad Hassan<sup>\*</sup>** | **Osman Abass Ata<sup>\*</sup>** | **Yaseen Mohamed Taha<sup>\*</sup>** | **Ayham Talal Alhag<sup>\*</sup>** |
-| :---: | :---: | :---: | :---: |
-| FCDS, Dept. of Computing & Data Sciences<br>`ID: 2401258235` | FCDS, Dept. of Computing & Data Sciences<br>`ID: 2401251029` | FCDS, Dept. of Computing & Data Sciences<br>`ID: 2401254411` | FCDS, Dept. of Computing & Data Sciences<br>`ID: 2401255821` |
-
-| **Abdalla Gaily Hashim<sup>\*</sup>** | **Alftih Ameer Ahmed<sup>\*</sup>** | **Moayad Nasser Alden Omer<sup>\*</sup>** | **Waleed Hamdan Widatall<sup>\*</sup>** |
-| :---: | :---: | :---: | :---: |
-| FCDS, Dept. of Computing & Data Sciences<br>`ID: 2401258659` | FCDS, Dept. of Computing & Data Sciences<br>`ID: 2401258698` | FCDS, Dept. of Computing & Data Sciences<br>`ID: 23012283` | FCDS, Dept. of Computing & Data Sciences<br>`ID: 2401252411` |
-
-<div align="center">
-
-<sub><sup>\*</sup>Equal contribution. Course: Probability and Statistics II — Section [Shomoa Elkotb Mosaad], Period [16:30-18:30].</sub>
-
-</div>
-
 ---
 
 > **Abstract**  
@@ -195,4 +177,4 @@ We are **95% confident** that the true average spending per transaction across t
 
 ## References & Tools Acknowledgement
 1. **Dataset:** *Retail Store Sales* dataset via Kaggle ([Dataset Link](https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning)).
-2. **Software & AI Tools:** Data cleaning, statistical calculations, parameter estimation, and visualizations were implemented in **Python 3** (`pandas`, `numpy`, `scipy.stats`, `matplotlib`, `seaborn`). AI assistance was used for Markdown formatting and drafting support.
+2. **Software & AI Tools:** Data cleaning, statistical calculations, parameter estimation, and visualizations were implemented in **Python 3** (`pandas`, `numpy`, `scipy.stats`, `matplotlib`, `seaborn`).

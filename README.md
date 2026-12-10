@@ -1,6 +1,5 @@
-<div align="center">
-
 # Empirical Analysis and Probability Modeling of Retail Spending Distributions
+
 
 ---
 
@@ -177,4 +176,4 @@ We are **95% confident** that the true average spending per transaction across t
 
 ## References & Tools Acknowledgement
 1. **Dataset:** *Retail Store Sales* dataset via Kaggle ([Dataset Link](https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning)).
-2. **Software & AI Tools:** Data cleaning, statistical calculations, parameter estimation, and visualizations were implemented in **Python 3** (`pandas`, `numpy`, `scipy.stats`, `matplotlib`, `seaborn`).
+2. **Software:** Data cleaning, statistical calculations, parameter estimation, and visualizations were implemented in **Python 3** (`pandas`, `numpy`, `scipy.stats`, `matplotlib`, `seaborn`).

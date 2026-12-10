@@ -77,13 +77,31 @@ $$
 ### 4.2 Parameter Estimation (MLE vs. MOM)
 We estimate parameters for both candidate models using **Maximum Likelihood Estimation (MLE)** and the **Method of Moments (MOM)**:
 
-- **Lognormal:**
-  - *MLE:* $\hat{\mu}_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \ln(x_i) = 4.5226$, and $\hat{\sigma}^2_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} (\ln(x_i) - \hat{\mu}_{\text{MLE}})^2 = 0.5918$ ($\hat{\sigma}_{\text{MLE}} = 0.7693$).
-  - *MOM:* $\hat{\sigma}^2_{\text{MOM}} = \ln\left(1 + \frac{s^2}{\bar{x}^2}\right) = 0.4185$ ($\hat{\sigma}_{\text{MOM}} = 0.6469$), and $\hat{\mu}_{\text{MOM}} = \ln(\bar{x}) - \frac{\hat{\sigma}^2_{\text{MOM}}}{2} = 4.6303$.
+**Lognormal:**
+- *MLE:*
 
-- **Gamma:**
-  - *MOM:* Equating $E[X] = \alpha\beta = \bar{x}$ and $\text{Var}(X) = \alpha\beta^2 = s^2$ yields $\hat{\alpha}_{\text{MOM}} = \frac{\bar{x}^2}{s^2} = 1.9228$ and $\hat{\beta}_{\text{MOM}} = \frac{s^2}{\bar{x}} = 65.7454$.
-  - *MLE:* Numerical log-likelihood maximization yields $\hat{\alpha}_{\text{MLE}} = 1.7253$ and $\hat{\beta}_{\text{MLE}} = 73.2737$.
+$$
+\hat{\mu}_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \ln(x_i) = 4.5226, \qquad \hat{\sigma}^2_{\text{MLE}} = \frac{1}{n}\sum_{i=1}^{n} \left(\ln(x_i) - \hat{\mu}_{\text{MLE}}\right)^2 = 0.5918 \quad (\hat{\sigma}_{\text{MLE}} = 0.7693)
+$$
+
+- *MOM:*
+
+$$
+\hat{\sigma}^2_{\text{MOM}} = \ln\left(1 + \frac{s^2}{\bar{x}^2}\right) = 0.4185 \quad (\hat{\sigma}_{\text{MOM}} = 0.6469), \qquad \hat{\mu}_{\text{MOM}} = \ln(\bar{x}) - \frac{\hat{\sigma}^2_{\text{MOM}}}{2} = 4.6303
+$$
+
+**Gamma:**
+- *MOM:* Equating $E[X] = \alpha\beta = \bar{x}$ and $\text{Var}(X) = \alpha\beta^2 = s^2$:
+
+$$
+\hat{\alpha}_{\text{MOM}} = \frac{\bar{x}^2}{s^2} = 1.9228, \qquad \hat{\beta}_{\text{MOM}} = \frac{s^2}{\bar{x}} = 65.7454
+$$
+
+- *MLE:* Numerical log-likelihood maximization yields:
+
+$$
+\hat{\alpha}_{\text{MLE}} = 1.7253, \qquad \hat{\beta}_{\text{MLE}} = 73.2737
+$$
 
 | Distribution & Method | Parameter 1 ($\hat{\alpha}$ / $\hat{\mu}$) | Parameter 2 ($\hat{\beta}$ / $\hat{\sigma}$) |
 | :--- | :---: | :---: |
@@ -109,8 +127,8 @@ $$
 
 | Candidate Distribution | KS Statistic ($D$) | AIC Score | Model Evaluation |
 | :--- | :---: | :---: | :--- |
-| **Gamma (MLE)** | `[KS_Gamma]` | `[AIC_Gamma]` | **Selected (Best Fit)** |
-| **Lognormal (MLE)** | `[KS_Lognormal]` | `[AIC_Lognormal]` | Secondary Candidate |
+| **Gamma (MLE)** | `0.0407` | `16614.49` | **Selected (Best Fit)** |
+| **Lognormal (MLE)** | `0.0690` | `16749.55` | Secondary Candidate |
 
 **Why Gamma is Selected Over Lognormal:**  
 The **Gamma** distribution outperforms **Lognormal** quantitatively—achieving a lower KS statistic ($D_{\text{Gamma}} < D_{\text{Lognormal}}$) and a lower AIC score ($\text{AIC}_{\text{Gamma}} < \text{AIC}_{\text{Lognormal}}$)—and visually (**Figure 2**) captures the modal density and right-tail decay without over-concentrating mass near small amounts or creating an overly heavy upper tail.
